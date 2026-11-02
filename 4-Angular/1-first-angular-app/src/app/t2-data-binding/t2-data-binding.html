@@ -1,0 +1,68 @@
+<!-- ---------------------------------------------------------------------------------------------------- -->
+<!-- --------------------------------------- One-Way Data Binding --------------------------------------- -->
+<!-- ---------------------------------------------------------------------------------------------------- -->
+
+<h1>One-Way Data Binding</h1>
+
+<!-- --------- String Interpolation --------- -->
+<h2>String Interpolation:</h2>
+<p>Counter: {{ counter }}, Was Incremented? {{ wasIncremented }}</p>
+
+<!-- ------------ Event Binding ------------- -->
+<h2>Event Binding</h2>
+<button (click)="incrementByOne()">Increment By 1</button>
+
+<!-- ----------- Property Binding ----------- -->
+<h2>Property Binding</h2>
+<button [disabled]="isDisabled">Disabled Button</button>
+<img [src]="imageUrl" alt="Angular Logo" width="150" />
+
+<p
+  (mouseenter)="changeBgColor()"
+  [style.backgroundColor]="bgColor"
+  (click)="changeWeight()"
+  [style.fontWeight]="fontWeight"
+>
+  Change background color on hover and bold on click
+</p>
+
+<!-- ----------- Attribute Binding ----------- -->
+
+<h2>Attribute Binding</h2>
+<a [attr.href]="downloadUrl" [attr.aria-label]="buttonLabel">
+  {{ buttonLabel }}
+</a>
+
+<!-- ---------------------------------------------------------------------------------------------------- -->
+<!-- --------------------------------------- Two-Way Data Binding --------------------------------------- -->
+<!-- ---------------------------------------------------------------------------------------------------- -->
+
+<h2>Attribute Binding</h2>
+
+<!-- ----------- Property + Event ----------- -->
+
+<input [value]="userInput" (input)="printInput($event)" />
+<!-- without [value]="userInput", updating the userInput in the ts file will not reflect on the input field. -->
+<p>You inserted: {{ userInput }}</p>
+
+<!-- ------------- [(ngModel)] -------------- -->
+<div>
+  <h3>What's on your mind?</h3>
+  <!-- Two-Way Data Binding: Sync input with status variable -->
+  <input type="text" [(ngModel)]="status" placeholder="Type your status here..." />
+  <button (click)="postStatus()">Post</button>
+
+  <p><strong>The status is:</strong> {{ status }}</p>
+</div>
+
+<!-- Q: Implement a Login Form Using Two-Way Binding -->
+<form (ngSubmit)="login()">
+  <input type="text" [(ngModel)]="username" name="username" placeholder="username" required />
+  <br />
+  <br />
+  <input type="password" [(ngModel)]="password" name="username" placeholder="username" required />
+  <br />
+  <br />
+  <button type="submit">Login</button>
+  <p>{{ loginMessage }} {{ username }}</p>
+</form>
