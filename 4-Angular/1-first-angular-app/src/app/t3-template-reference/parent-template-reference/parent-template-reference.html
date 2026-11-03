@@ -1,0 +1,20 @@
+<h1>Template Reference</h1>
+
+<app-child-template-reference #counterRef></app-child-template-reference>
+<br />
+<span>Counter in Parent: </span>
+<button (click)="counterRef.decrement()">-</button>
+<span> {{ counterRef.counter }} </span>
+<button (click)="counterRef.increment()">+</button>
+<button (click)="counterRef.reset()">Reset</button>
+
+<!-- Solving the question as a timer -->
+<input #seconds type="number" placeholder="Enter timer in seconds" />
+<button (click)="counterRef.startTimer(+seconds.value)">Start Timer</button>
+<button [ngStyle]="{ display: counterRef.pauseDisplay }" (click)="counterRef.pauseTimer()">
+  Pause
+</button>
+<button [ngStyle]="{ display: counterRef.continueDisplay }" (click)="counterRef.continueTimer()">
+  Continue
+</button>
+<p>Timer: {{ counterRef.timer() }}s</p>
